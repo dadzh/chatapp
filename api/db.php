@@ -1,9 +1,6 @@
 <?php
 
-const HOST = "localhost" ;
-const DB = "chat_app" ;
-const USERNAME = "root" ;
-const PASSWORD = "" ;
+require_once __DIR__ . '/config.php';
 
 class DB {
     private static $instance = null ;
@@ -11,8 +8,14 @@ class DB {
 
     private function __construct()
     {
-        $dns = "mysql:host=".HOST.";dbname=".DB.";charset=utf8mb4";
-        $pdo = new PDO($dns, USERNAME, PASSWORD);
+        foreach (['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS'] as $key) {
+            if (!isset($_ENV[$key])) {
+                throw new Exception("$key is missing from .env");
+            }
+        }
+
+        $dns = "mysql:host=".$_ENV['DB_HOST'].";dbname=".$_ENV['DB_NAME'].";charset=utf8mb4";
+        $pdo = new PDO($dns, $_ENV['DB_USER'], $_ENV['DB_PASS']);
         $this->conn = $pdo;
         $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
     }

@@ -1,11 +1,8 @@
 <?php
-// TOTP: time-based one-time passwords (RFC 6238).
-// The same algorithm used by Google Authenticator, Microsoft Authenticator, Authy...
 
-const TOTP_PERIOD = 30;   // a new code every 30 seconds
-const TOTP_DIGITS = 6;    // codes are 6 digits long
+const TOTP_PERIOD = 30;
+const TOTP_DIGITS = 6;
 
-// ---------- Base32: the text format authenticator apps use for secrets ----------
 
 function base32_encode(string $bytes): string
 {

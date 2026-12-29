@@ -11,9 +11,7 @@ $user = DB::queryExecuter(
     'fetch'
 );
 
-// At most one new code per minute.
-// A fresh code expires in 10 minutes, so "more than 9 minutes left" means
-// the last code was sent less than a minute ago.
+
 if ($user['email_code_expires'] !== null) {
     $secondsLeft = strtotime($user['email_code_expires']) - time();
     if ($secondsLeft > EMAIL_CODE_MINUTES * 60 - 60) {

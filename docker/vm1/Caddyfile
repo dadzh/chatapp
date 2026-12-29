@@ -1,0 +1,4 @@
+# Caddy gets and renews the HTTPS certificate for this domain automatically.
+{$DOMAIN} {
+	reverse_proxy frontend:80
+}

@@ -1,5 +1,4 @@
 $(function () {
-    // Already logged in? Go straight to the chat.
     $.getJSON('api/csrf.php').done(function (data) {
         $.ajaxSetup({ headers: { 'X-CSRF-Token': data.csrf_token } });
 
@@ -8,7 +7,6 @@ $(function () {
         });
     });
 
-    // Tab switching
     $('.tab').on('click', function () {
         $('.tab').removeClass('active');
         $(this).addClass('active');
@@ -18,7 +16,7 @@ $(function () {
         $('#info').prop('hidden', true);
     });
 
-    // Send a form to the API, then go to whatever step the server says is next
+    // Send a form to the API
     function submit(form, url) {
         $.post(url, $(form).serialize())
             .done(function (data) {
@@ -50,7 +48,7 @@ $(function () {
         submit(this, 'api/register.php');
     });
 
-    // Step: email code
+    //email code
     $('#verify-form').on('submit', function (e) {
         e.preventDefault();
         $('#info').prop('hidden', true);
@@ -68,29 +66,34 @@ $(function () {
             });
     });
 
-    // Step: first authenticator code (setup)
+    //first authenticator code (setup)
     $('#totp-setup-form').on('submit', function (e) {
         e.preventDefault();
         $('#info').prop('hidden', true);
         submit(this, 'api/totp_enable.php');
     });
 
-    // Step: authenticator code at login
+    //authenticator code at login
     $('#totp-form').on('submit', function (e) {
         e.preventDefault();
         submit(this, 'api/verify_totp.php');
     });
 
-    // Live password feedback
-    document.querySelector("#password1").addEventListener('keyup', function (e) {
-        check_password1(e);
+    $('#password1').on('keyup', function () {
+        check_password1();
     });
-    document.querySelector("#password2").addEventListener('keyup', function (e) {
-        check_password2(e);
+    $('#password2').on('keyup', function () {
+        check_password2();
+    });
+
+    $('#register-form input[name=username]').on('blur', function () {
+        check_available('username', $(this).val(), '#username-status');
+    });
+    $('#register-form input[name=email]').on('blur', function () {
+        check_available('email', $(this).val(), '#email-status');
     });
 });
 
-// Show the form for the step the server asked for
 function goToNextStep(data) {
     if (data.next === 'verify_email') {
         showVerifyForm(data.email_sent);
@@ -157,43 +160,59 @@ function password_ok(pwd) {
 }
 
 function set_rule(selector, ok) {
-    let rule = document.querySelector(selector);
     if (ok) {
-        rule.classList.add("ok");
+        $(selector).addClass('ok');
     } else {
-        rule.classList.remove("ok");
+        $(selector).removeClass('ok');
     }
 }
 
-function check_password1(e) {
-    let pwd = e.target.value;
+function check_password1() {
+    var pwd = $('#password1').val();
 
-    set_rule("#rule-length", pwd.length >= 8);
-    set_rule("#rule-upper", /[A-Z]/.test(pwd));
-    set_rule("#rule-number", /[0-9]/.test(pwd));
+    set_rule('#rule-length', pwd.length >= 8);
+    set_rule('#rule-upper', /[A-Z]/.test(pwd));
+    set_rule('#rule-number', /[0-9]/.test(pwd));
 
     if (password_ok(pwd)) {
-        e.target.classList.remove("weak");
-        e.target.classList.add("strong");
+        $('#password1').removeClass('weak').addClass('strong');
     } else {
-        e.target.classList.remove("strong");
-        e.target.classList.add("weak");
+        $('#password1').removeClass('strong').addClass('weak');
+    }
+
+    if ($('#password2').val() !== '') {
+        check_password2();
     }
 }
 
-function check_password2(e) {
-    let pwd1 = document.querySelector("#password1");
-    let pwd2 = e.target;
-    let message = document.querySelector("#pwd-match");
-    if (password_ok(pwd1.value) && (pwd1.value == pwd2.value)) {
-        pwd2.classList.add("match");
-        pwd2.classList.remove("mismatch");
-        message.textContent = "Passwords match";
-        message.className = "ok";
+function check_password2() {
+    var pwd1 = $('#password1').val();
+    var pwd2 = $('#password2').val();
+
+    if (password_ok(pwd1) && pwd1 === pwd2) {
+        $('#password2').removeClass('mismatch').addClass('match');
+        $('#pwd-match').text('Passwords match').attr('class', 'ok');
     } else {
-        pwd2.classList.add("mismatch");
-        pwd2.classList.remove("match");
-        message.textContent = "Passwords do not match";
-        message.className = "";
+        $('#password2').removeClass('match').addClass('mismatch');
+        $('#pwd-match').text('Passwords do not match').attr('class', '');
     }
+}
+
+function check_available(field, value, selector) {
+    value = $.trim(value);
+    if (value === '') {
+        $(selector).text('').attr('class', '');
+        return;
+    }
+
+    var data = {};
+    data[field] = value;
+
+    $.getJSON('api/check_register.php', data).done(function (res) {
+        if (res.available) {
+            $(selector).text('Available').attr('class', 'ok');
+        } else {
+            $(selector).text('Already taken').attr('class', '');
+        }
+    });
 }

@@ -18,11 +18,9 @@ $messages = DB::queryExecuter(
     'fetchall'
 );
 
-// Decrypt each message's text
 foreach ($messages as $i => $m) {
     $messages[$i]['body'] = decrypt_message($m['body'], $conversationId);
 }
-// Remember how far this user has read
 if ($messages) {
     $lastId = end($messages)['id'];
     DB::queryExecuter(
@@ -32,6 +30,5 @@ if ($messages) {
         'check'
     );
 }
-
 
 json_response(['messages' => $messages]);

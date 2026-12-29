@@ -24,6 +24,5 @@ DB::queryExecuter(
 );
 unset($_SESSION['totp_pending_secret']);
 
-// All steps done: logged in
 complete_login($userId);
 json_response(['next' => 'chat']);

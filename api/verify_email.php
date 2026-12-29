@@ -18,7 +18,6 @@ if ($result === 'expired') {
     json_response(['error' => 'The code has expired. Request a new code.'], 400);
 }
 
-// Email confirmed. Next: the authenticator app.
 $user = DB::queryExecuter('SELECT totp_enabled FROM users WHERE id = ?', [$userId], 'fetch');
 
 if ($user['totp_enabled']) {

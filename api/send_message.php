@@ -3,9 +3,9 @@ require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/crypto.php';
 require_post();
 
-$userId         = require_login();
+$userId = require_login();
 $conversationId = (int) ($_POST['conversation_id'] ?? 0);
-$body           = trim($_POST['body'] ?? '');
+$body = trim($_POST['body'] ?? '');
 
 if ($body === '') {
     json_response(['error' => 'Message is empty'], 400);

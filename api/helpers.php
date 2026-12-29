@@ -21,22 +21,18 @@ set_exception_handler(function (Throwable $e) {
     json_response(['error' => 'Server error'], 500);
 });
 
-// ---------- Requests ----------
-
 function require_post(): void
 {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         json_response(['error' => 'POST required'], 405);
     }
 
-    // Every POST must carry this session's CSRF token in a header
     $sent = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
     if (empty($_SESSION['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $sent)) {
         json_response(['error' => 'Invalid security token, please reload the page'], 403);
     }
 }
 
-// This session's CSRF token, created on first use
 function csrf_token(): string
 {
     if (empty($_SESSION['csrf_token'])) {
@@ -45,9 +41,6 @@ function csrf_token(): string
     return $_SESSION['csrf_token'];
 }
 
-// ---------- Logged in (JWT) ----------
-
-// The logged-in user's id from the JWT cookies, or stop with 401
 function require_login(): int
 {
     $userId = current_user_id();
@@ -69,13 +62,6 @@ function require_member(int $conversationId, int $userId): void
     }
 }
 
-// ---------- Login in progress (session) ----------
-// While logging in, a user moves through these session keys, one at a time:
-//   pending_email_user_id   password ok / registered, email not confirmed yet
-//   pending_enroll_user_id  email confirmed, authenticator app not set up yet
-//   pending_totp_user_id    password ok, waiting for the authenticator code
-// When every step is done, complete_login() issues the JWTs.
-
 const AUTH_STATES = ['pending_email_user_id', 'pending_enroll_user_id', 'pending_totp_user_id'];
 
 function clear_auth_states(): void
@@ -85,7 +71,6 @@ function clear_auth_states(): void
     }
 }
 
-// Move the session to a new pending state for this user
 function set_auth_state(string $state, int $userId): void
 {
     clear_auth_states();
@@ -93,7 +78,6 @@ function set_auth_state(string $state, int $userId): void
     $_SESSION[$state] = $userId;
 }
 
-// Return the user id if the session is in the given pending state, or stop with 401
 function require_pending(string $state): int
 {
     if (empty($_SESSION[$state])) {
@@ -102,7 +86,6 @@ function require_pending(string $state): int
     return (int) $_SESSION[$state];
 }
 
-// All steps passed: end the pending state and log in with JWTs
 function complete_login(int $userId): void
 {
     clear_auth_states();

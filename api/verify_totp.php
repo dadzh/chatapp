@@ -15,6 +15,5 @@ if ($result === 'locked') {
     json_response(['error' => 'Too many wrong codes. Try again in ' . TOTP_LOCK_MINUTES . ' minutes.'], 429);
 }
 
-// Password and code both correct: logged in
 complete_login($userId);
 json_response(['next' => 'chat']);

@@ -2,13 +2,12 @@
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/mailer.php';
 
-const EMAIL_CODE_MINUTES = 10;  // a code is valid for 10 minutes
-const EMAIL_CODE_MAX_ATTEMPTS = 5;   // wrong guesses allowed per code
+const EMAIL_CODE_MINUTES = 10; 
+const EMAIL_CODE_MAX_ATTEMPTS = 5; 
 
-// Create a new code, store its hash, and email it to the user
 function send_verification_code(int $userId, string $email, string $name): bool
 {
-    $code    = (string) random_int(100000, 999999);
+    $code = (string) random_int(100000, 999999);
     $expires = date('Y-m-d H:i:s', time() + EMAIL_CODE_MINUTES * 60);
 
     DB::queryExecuter(
@@ -26,8 +25,7 @@ function send_verification_code(int $userId, string $email, string $name): bool
     return send_email($email, 'Your Chat App verification code', $body);
 }
 
-// Check a code typed by the user.
-// Returns 'ok', 'wrong', 'expired' or 'locked'.
+
 function check_verification_code(int $userId, string $code): string
 {
     $user = DB::queryExecuter(
@@ -36,19 +34,15 @@ function check_verification_code(int $userId, string $code): string
         'fetch'
     );
 
-    // No code waiting (never sent, or already used)
     if (!$user || $user['email_code_hash'] === null) {
         return 'expired';
     }
-    // Too many wrong guesses for this code
     if ($user['email_code_attempts'] >= EMAIL_CODE_MAX_ATTEMPTS) {
         return 'locked';
     }
-    // Older than 10 minutes
     if (strtotime($user['email_code_expires']) < time()) {
         return 'expired';
     }
-    // Wrong code: count the attempt
     if (!preg_match('/^[0-9]{6}$/', $code) || !password_verify($code, $user['email_code_hash'])) {
         DB::queryExecuter(
             'UPDATE users SET email_code_attempts = email_code_attempts + 1 WHERE id = ?',
@@ -58,7 +52,6 @@ function check_verification_code(int $userId, string $code): string
         return 'wrong';
     }
 
-    // Correct: mark the email as verified and delete the code so it can't be reused
     DB::queryExecuter(
         'UPDATE users SET email_verified = 1, email_code_hash = NULL,
                           email_code_expires = NULL, email_code_attempts = 0

@@ -1,39 +1,40 @@
 * { box-sizing: border-box; }
 
 :root {
-  --bg: #eef1f5;
+  --bg: #fdf1f2;
   --card: #ffffff;
   --text: #1c2430;
-  --muted: #6b7686;
-  --border: #d5dbe3;
-  --accent: #e69eb4;
-  --accent-dark: #bc627e;
+  --muted: #866b7b;
+  --border: #f3e6e9;
+  --accent: #f49ea2;
+  --accent-dark: #c88181;
   --danger: #ab4463;
 }
 
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0px;
+  font-family: system-ui;
   color: var(--text);
   background: var(--bg);
 }
 
 [hidden] { display: none !important; }
 
-/* ---------- login / register page ---------- */
+/*logig register page*/
 .auth-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  background: #cef7e8;
 }
 
 .auth-card {
   width: 100%;
   max-width: 380px;
   background: var(--card);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 28px;
   box-shadow: 0 6px 24px rgba(235, 178, 187, 0.08);
 }
@@ -47,13 +48,12 @@ body {
 .tabs {
   display: flex;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 18px;
+  margin-bottom: 19px;
 }
 
 .tab {
   flex: 1;
-  padding: 10px;
-  border: none;
+  border:none;
   background: none;
   font: inherit;
   color: var(--muted);
@@ -69,8 +69,8 @@ body {
 
 .auth-card label {
   display: block;
-  margin-bottom: 14px;
-  font-size: 14px;
+  margin-bottom: 15px;
+  font-size: 15px;
   color: var(--muted);
 }
 
@@ -98,8 +98,7 @@ body {
   background: var(--accent);
   color: #fff;
   font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  font-weight: 500;
 }
 
 .auth-card button[type=submit]:hover { background: var(--accent-dark); }
@@ -136,7 +135,7 @@ body {
 }
 
 #pwd-rules li::before {
-    content: "✗ ";
+    content: "x ";
     color: var(--danger);
 }
 
@@ -145,7 +144,7 @@ body {
 }
 
 #pwd-rules li.ok::before {
-    content: "✓ ";
+    content: "✔ ";
     color: #28a745;
 }
 
@@ -162,52 +161,52 @@ body {
 #pwd-match:empty {
     display: none;
 }
-/* ---------- chat page ---------- */
+/* chat */
 .app {
   display: flex;
   height: 100vh;
 }
 
-/* sidebar */
 .sidebar {
-  width: 280px;
+  width: 250px;
   background: var(--card);
-  border-right: 1px solid var(--border);
+  border: 1px solid var(--border);
   overflow-y: auto;
 }
 
 .sidebar-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 16px;
+  padding: 15px;
   border-bottom: 1px solid var(--border);
 }
 
 #logout {
   border: none;
   background: none;
-  color: var(--accent);
+  color: var(--accent-dark);
   font: inherit;
+  font-weight: bold;
   cursor: pointer;
 }
 
 .sidebar h2 {
-  margin: 16px 16px 6px;
-  font-size: 12px;
+  margin: 0px 0px 10px;
+  padding: 7px;
+  font-size: 15px;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent-dark);
+  background: #f3ecf0;
+
 }
 
 .sidebar ul {
   list-style: none;
-  margin: 0;
   padding: 0;
 }
 
 .sidebar li {
-  padding: 10px 16px;
-  cursor: pointer;
+  padding: 10px 10px;
 }
 
 .sidebar li:hover { background: var(--bg); }
@@ -217,7 +216,8 @@ body {
   color: #fff;
 }
 
-/* chat area */
+
+/* chat */
 .chat {
   flex: 1;
   display: flex;
@@ -229,6 +229,15 @@ body {
   background: var(--card);
   border-bottom: 1px solid var(--border);
   font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#chat-members {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--muted);
 }
 
 .messages {
@@ -286,27 +295,44 @@ body {
 
 #group-form input[type=text] {
   width: 100%;
-  padding: 8px 10px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  padding: 5px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg);
   font: inherit;
 }
 
 #group-members label {
   display: block;
   padding: 6px 0;
-  cursor: pointer;
 }
 
 #group-form button {
   width: 100%;
-  padding: 8px;
+  padding: 10px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--accent);
   color: #fff;
   font: inherit;
   cursor: pointer;
+}
+#chat-search {
+  display: block;
+  width: 90%;
+  box-sizing: border-box;
+  margin: 10px;
+  padding: 5px;
+  border: none;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+#chat-search::placeholder {
+  color: var(--muted);
 }
 
 .sender {
@@ -319,7 +345,7 @@ body {
   margin: 0 0 14px;
   padding: 10px 12px;
   border-radius: 8px;
-  background: #e8f0fe;
+  background: #ffebee;
   color: var(--accent-dark);
   font-size: 14px;
 }
@@ -332,7 +358,6 @@ body {
   background: none;
   color: var(--accent);
   font: inherit;
-  cursor: pointer;
 }
 
 .hint {
@@ -357,3 +382,16 @@ body {
   text-align: center;
   word-break: break-all;
 }
+
+#delete-chat {
+  border: none;
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-weight: 500;
+}
+
+#delete-chat:hover {
+  text-decoration: underline;
+}
+

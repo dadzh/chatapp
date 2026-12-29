@@ -1,0 +1,7 @@
+.git
+.DS_Store
+**/.DS_Store
+**/.env
+private/vendor
+api/*test*.php
+test.html

@@ -1,0 +1,37 @@
+name: chat-vm2
+
+services:
+  backend:
+    build:
+      context: ../..
+      dockerfile: docker/vm2/Dockerfile
+    restart: unless-stopped
+    ports:
+      # Private IP only: this port must never be reachable from the internet.
+      - "${PRIVATE_IP:?set PRIVATE_IP in docker/vm2/.env}:9000:9000"
+    volumes:
+      - ./.env:/var/www/html/private/.env:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:?set DB_NAME in docker/vm2/.env}
+      MARIADB_USER: ${DB_USER:?set DB_USER in docker/vm2/.env}
+      MARIADB_PASSWORD: ${DB_PASS:?set DB_PASS in docker/vm2/.env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+      # Only runs the first time, when the database is empty.
+      - ./schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:
