@@ -12,6 +12,7 @@ $(function () {
             .done(function (data) {
                 me = data.user;
                 $('#me-name').text(me.display_name);
+                $('#admin-link').prop('hidden', me.role !== 'admin');
                 loadConversations();
                 loadUsers();
                 setInterval(poll, 2000);
@@ -36,6 +37,9 @@ $(function () {
         var question = 'Delete this chat for both of you?';
         if (currentIsGroup) {
             question = currentIsOwner ? 'Delete this group for all members?' : 'Leave this group?';
+        }
+        if (!confirm(question)) {
+            return;
         }
         $.post('api/delete_conversation.php', { conversation_id: currentId })
             .done(function () {

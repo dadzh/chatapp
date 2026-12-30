@@ -11,7 +11,7 @@ $password = $_POST['password'] ?? '';
 $ip       = $_SERVER['REMOTE_ADDR'];
 
 $user = DB::queryExecuter(
-    'SELECT id, email, display_name, password_hash, email_verified, totp_enabled
+    'SELECT id, email, display_name, password_hash, email_verified, totp_enabled, is_active
      FROM users WHERE username = ? OR email = ?',
     [$login, $login],
     'fetch'
@@ -38,6 +38,10 @@ if (!password_verify($password, $hash) || !$user) {
 login_clear_failures($loginKey);
 
 $userId = (int) $user['id'];
+
+if (!$user['is_active']) {
+    json_response(['error' => 'This account has been deactivated'], 403);
+}
 
 if (!$user['email_verified']) {
     set_auth_state('pending_email_user_id', $userId);

@@ -395,3 +395,149 @@ body {
   text-decoration: underline;
 }
 
+
+/* admin */
+#admin-link {
+  margin-left: auto;
+  margin-right: 12px;
+  color: var(--accent-dark);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.admin {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin a { color: var(--accent-dark); }
+
+.admin .tab { padding: 10px; }
+
+.admin-tools {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.admin-tools input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.primary {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--danger);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.admin table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.admin th,
+.admin td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin th {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.admin tr:last-child td { border-bottom: none; }
+
+.row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.row-actions button,
+.cancel {
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.row-actions .danger { color: var(--danger); }
+
+dialog {
+  width: min(420px, calc(100vw - 32px));
+  border: none;
+  border-radius: 10px;
+  padding: 24px;
+  color: var(--text);
+}
+
+dialog::backdrop { background: rgba(28, 36, 48, 0.4); }
+
+dialog h2 { margin: 0 0 16px; }
+
+dialog label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+dialog label input:not([type=checkbox]),
+dialog select {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+dialog fieldset {
+  margin: 0 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+#member-list {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#member-list label { margin: 6px 0; }
+
+.dialog-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+}

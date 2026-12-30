@@ -47,7 +47,37 @@ function require_login(): int
     if ($userId === null) {
         json_response(['error' => 'Not logged in'], 401);
     }
+    if (!user_is_active($userId)) {
+        revoke_tokens();
+        json_response(['error' => 'Not logged in'], 401);
+    }
     return $userId;
+}
+
+function user_is_active(int $userId): bool
+{
+    $user = DB::queryExecuter('SELECT is_active FROM users WHERE id = ?', [$userId], 'fetch');
+    return $user && $user['is_active'];
+}
+
+// Checks the database on every request, so a demoted admin loses access at once.
+function require_admin(): array
+{
+    $userId = require_login();
+    $admin = DB::queryExecuter('SELECT id, username, role FROM users WHERE id = ?', [$userId], 'fetch');
+    if (!$admin || $admin['role'] !== 'admin') {
+        json_response(['error' => 'Admins only'], 403);
+    }
+    return $admin;
+}
+
+function admin_log(array $admin, string $action): void
+{
+    DB::queryExecuter(
+        'INSERT INTO admin_log (admin_id, admin_name, action) VALUES (?, ?, ?)',
+        [$admin['id'], $admin['username'], mb_substr($action, 0, 255)],
+        'check'
+    );
 }
 
 function require_member(int $conversationId, int $userId): void
@@ -89,6 +119,9 @@ function require_pending(string $state): int
 function complete_login(int $userId): void
 {
     clear_auth_states();
+    if (!user_is_active($userId)) {
+        json_response(['error' => 'This account has been deactivated'], 403);
+    }
     session_regenerate_id(true);
     issue_tokens($userId);
 }

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat - Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main class="admin" id="admin" hidden>
+    <header class="admin-header">
+      <h1>Admin</h1>
+      <a href="chat.html">Back to chat</a>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-section="users-section">Users</button>
+      <button type="button" class="tab" data-section="groups-section">Groups</button>
+      <button type="button" class="tab" data-section="activity-section">Activity</button>
+    </div>
+
+    <p class="error" id="error" role="alert" hidden></p>
+
+    <section id="users-section">
+      <div class="admin-tools">
+        <input type="search" id="user-search" placeholder="Search users" aria-label="Search users">
+        <button type="button" class="primary" id="add-user">Add user</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Username</th><th>Display name</th><th>Email</th><th>Role</th><th>Status</th><th>2FA</th><th></th></tr>
+          </thead>
+          <tbody id="user-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="groups-section" hidden>
+      <div class="admin-tools">
+        <input type="search" id="group-search" placeholder="Search groups" aria-label="Search groups">
+        <button type="button" class="primary" id="add-group">Add group</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Name</th><th>Members</th><th>Created by</th><th></th></tr>
+          </thead>
+          <tbody id="group-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="activity-section" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time (UTC)</th><th>Admin</th><th>Action</th></tr>
+          </thead>
+          <tbody id="activity-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="user-dialog">
+    <form id="user-form">
+      <h2 id="user-dialog-title"></h2>
+      <p class="error" role="alert" hidden></p>
+      <input type="hidden" name="id">
+      <label>Username <input type="text" name="username" required></label>
+      <label>Display name <input type="text" name="display_name" maxlength="50"></label>
+      <label>Email <input type="email" name="email" required></label>
+      <label id="password-field">Password
+        <input type="password" name="password" autocomplete="new-password">
+        <small>8+ characters, a capital letter and a number</small>
+      </label>
+      <label>Role
+        <select name="role">
+          <option value="user">User</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+      <label id="status-field">Status
+        <select name="is_active">
+          <option value="1">Active</option>
+          <option value="0">Deactivated</option>
+        </select>
+      </label>
+      <div class="dialog-buttons">
+        <button type="button" class="cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="group-dialog">
+    <form id="admin-group-form">
+      <h2 id="group-dialog-title"></h2>
+      <p class="error" role="alert" hidden></p>
+      <input type="hidden" name="id">
+      <label>Name <input type="text" name="name" maxlength="80" required></label>
+      <fieldset>
+        <legend>Members</legend>
+        <div id="member-list"></div>
+      </fieldset>
+      <div class="dialog-buttons">
+        <button type="button" class="cancel">Cancel</button>
+        <button type="submit" class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

@@ -4,7 +4,7 @@ require_once __DIR__ . '/helpers.php';
 $userId = require_login();
 
 $user = DB::queryExecuter(
-    'SELECT id, username, display_name, email FROM users WHERE id = ?',
+    'SELECT id, username, display_name, email, role FROM users WHERE id = ?',
     [$userId],
     'fetch'
 );

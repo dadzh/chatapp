@@ -104,7 +104,10 @@ function refresh_login(): ?int
     }
 
     $row = DB::queryExecuter(
-        'SELECT id, user_id, expires_at FROM refresh_tokens WHERE token_hash = ?',
+        'SELECT t.id, t.user_id, t.expires_at, u.is_active
+         FROM refresh_tokens t
+         JOIN users u ON u.id = t.user_id
+         WHERE t.token_hash = ?',
         [hash('sha256', $refresh)],
         'fetch'
     );
@@ -114,7 +117,7 @@ function refresh_login(): ?int
 
     DB::queryExecuter('DELETE FROM refresh_tokens WHERE id = ?', [$row['id']], 'check');
 
-    if (strtotime($row['expires_at']) < time()) {
+    if (!$row['is_active'] || strtotime($row['expires_at']) < time()) {
         return null;
     }
 

@@ -23,6 +23,13 @@ if ((int) $conversation['created_by'] === $userId) {
     json_response(['ok' => true]);
 }
 
+// Not the creator: only leave the group
+DB::queryExecuter(
+    'DELETE FROM conversation_members WHERE conversation_id = ? AND user_id = ?',
+    [$conversationId, $userId],
+    'check'
+);
+
 $left = DB::queryExecuter(
     'SELECT COUNT(*) AS n FROM conversation_members WHERE conversation_id = ?',
     [$conversationId],

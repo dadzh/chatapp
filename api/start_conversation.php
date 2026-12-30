@@ -8,7 +8,7 @@ $otherId = (int) ($_POST['user_id'] ?? 0);
 if ($otherId === $userId) {
     json_response(['error' => 'You cannot start a chat with yourself'], 400);
 }
-$other = DB::queryExecuter('SELECT id FROM users WHERE id = ?', [$otherId], 'fetch');
+$other = DB::queryExecuter('SELECT id FROM users WHERE id = ? AND is_active = 1', [$otherId], 'fetch');
 if (!$other) {
     json_response(['error' => 'User not found'], 404);
 }
