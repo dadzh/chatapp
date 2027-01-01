@@ -2,6 +2,7 @@
 require_once __DIR__ . '/helpers.php';
 require_admin();
 
+// Admins see who is in a group, but never its messages.
 $groups = DB::queryExecuter(
     'SELECT c.id, c.name, c.created_at, u.username AS created_by
      FROM conversations c
