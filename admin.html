@@ -19,6 +19,7 @@
       <button type="button" class="tab active" data-section="users-section">Users</button>
       <button type="button" class="tab" data-section="groups-section">Groups</button>
       <button type="button" class="tab" data-section="activity-section">Activity</button>
+      <button type="button" class="tab" data-section="messages-section" id="messages-tab">Messages</button>
     </div>
 
     <p class="error" id="error" role="alert" hidden></p>
@@ -60,6 +61,17 @@
             <tr><th>Time (UTC)</th><th>Admin</th><th>Action</th></tr>
           </thead>
           <tbody id="activity-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="messages-section" hidden>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Time (UTC)</th><th>Chat</th><th>Sender</th><th>Message</th></tr>
+          </thead>
+          <tbody id="message-rows"></tbody>
         </table>
       </div>
     </section>

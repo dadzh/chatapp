@@ -29,6 +29,9 @@ $(function () {
         $('#' + $(this).data('section')).prop('hidden', false);
     });
 
+    // Loaded only when opened, because each view is written to the activity log
+    $('#messages-tab').on('click', loadMessages);
+
     $('#user-search').on('input', showUsers);
     $('#group-search').on('input', showGroups);
     $('#add-user').on('click', function () { openUserForm(null); });
@@ -160,6 +163,18 @@ function showActivity(entries) {
     if (entries.length === 0) {
         body.append(emptyRow(3, 'Nothing yet'));
     }
+}
+
+function loadMessages() {
+    $.getJSON('api/admin_messages.php').done(function (data) {
+        var body = $('#message-rows').empty();
+        data.messages.forEach(function (m) {
+            body.append(row([m.created_at, m.conversation_id, m.sender_name, m.body]));
+        });
+        if (data.messages.length === 0) {
+            body.append(emptyRow(4, 'No messages yet'));
+        }
+    }).fail(showPageError);
 }
 
 function openUserForm(user) {
